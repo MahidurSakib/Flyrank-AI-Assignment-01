@@ -1,34 +1,139 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chat Widget Settings</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="settings-form.css" />
 </head>
 <body>
-  <h1>Chat Widget Settings</h1>
 
-  <form>
-    <label>Bot Name</label>
-    <input type="text" placeholder="Enter bot name">
+  <div class="page">
+    <header class="page-header">
+      <h1>Chat Widget Settings</h1>
+      <p class="page-subtitle">
+        Configure how your assistant introduces itself and where it lives on the page.
+      </p>
+    </header>
 
-    <label>Welcome Message</label>
-    <input type="text" placeholder="Enter welcome message">
+    <div class="layout">
 
-    <label>Theme</label>
-    <select>
-      <option>Light</option>
-      <option>Dark</option>
-    </select>
+      <form id="settings-form" class="panel form-panel" novalidate>
 
-    <label>Position</label>
-    <select>
-      <option>Bottom Right</option>
-      <option>Bottom Left</option>
-    </select>
+        <div class="field">
+          <label for="bot-name">Bot name</label>
+          <input
+            type="text"
+            id="bot-name"
+            name="botName"
+            maxlength="40"
+            autocomplete="off"
+            aria-describedby="bot-name-error bot-name-hint"
+            aria-required="true"
+          />
+          <p id="bot-name-hint" class="hint">Shown at the top of the chat window. 3–40 characters.</p>
+          <p id="bot-name-error" class="error-message" role="alert" aria-live="polite"></p>
+        </div>
 
-    <button type="submit">Save</button>
-  </form>
+        <div class="field">
+          <label for="welcome-message">Welcome message</label>
+          <textarea
+            id="welcome-message"
+            name="welcomeMessage"
+            rows="3"
+            maxlength="200"
+            aria-describedby="welcome-message-error welcome-message-hint"
+            aria-required="true"
+          ></textarea>
+          <p id="welcome-message-hint" class="hint">
+            The first message visitors see. 10–200 characters.
+            <span id="welcome-count" class="char-count">0 / 200</span>
+          </p>
+          <p id="welcome-message-error" class="error-message" role="alert" aria-live="polite"></p>
+        </div>
 
-  <script src="script.js"></script>
+        <fieldset class="field">
+          <legend>Theme</legend>
+          <div class="option-group" role="radiogroup" aria-describedby="theme-hint">
+            <label class="option">
+              <input type="radio" name="theme" value="light" checked />
+              <span>Light</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="theme" value="dark" />
+              <span>Dark</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="theme" value="system" />
+              <span>System</span>
+            </label>
+          </div>
+          <p id="theme-hint" class="hint">"System" follows the visitor's device preference.</p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Widget position</legend>
+          <div class="option-group" role="radiogroup" aria-describedby="position-hint">
+            <label class="option">
+              <input type="radio" name="position" value="bottom-right" checked />
+              <span>Bottom right</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="position" value="bottom-left" />
+              <span>Bottom left</span>
+            </label>
+          </div>
+          <p id="position-hint" class="hint">Where the launcher bubble appears on your site.</p>
+        </fieldset>
+
+        <div class="form-footer">
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+            <button type="submit" id="save-btn" class="btn btn-primary" disabled>
+              Save changes
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="panel preview-panel">
+        <h2 class="preview-label">Live preview</h2>
+
+        <div id="preview-frame" class="preview-frame">
+          <div class="preview-frame-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+
+          <div class="preview-canvas">
+            <div id="preview-bubble" class="widget-bubble" data-position="bottom-right" data-theme="light">
+              <div class="widget-header">
+                <span class="widget-status"></span>
+                <span id="preview-bot-name" class="widget-bot-name">Bot name</span>
+              </div>
+
+              <div class="widget-body">
+                <div class="widget-message">
+                  <span id="preview-welcome" class="widget-welcome-text">
+                    Your welcome message will appear here.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div id="preview-launcher" class="widget-launcher" data-position="bottom-right" aria-hidden="true">
+              💬
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="settings-form.js"></script>
 </body>
 </html>
