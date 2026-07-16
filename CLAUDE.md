@@ -38,3 +38,25 @@ AI Chat Widget — a vanilla JS embeddable chat component powered by the OpenAI 
 
 \- Suggest one improvement at a time when reviewing code, don't rewrite wholesale
 
+
+
+
+
+
+
+
+
+WEEK 2 WORKS 
+
+## Project Rules Learned
+
+1. Every form input must have an associated label.
+
+2. Validation rules should be implemented before writing submission logic.
+
+3. Submit buttons remain disabled until every required validation passes.
+
+4. Every generated feature must be manually tested before committing.
+
+5. Live previews should always update from application state rather than hardcoded values.
+
